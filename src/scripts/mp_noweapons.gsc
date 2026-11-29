@@ -11,6 +11,19 @@ main()
     wall_trig = getEnt("wall_trig", "targetname");
     thread wall_logic(wall, wall_trig);
 	
+	window_trig = getEnt("window_trig", "targetname");
+	window = getEnt("window", "targetname");
+    window moveZ(60, 0.5);
+	[[ level.registerPaidMapPart ]](
+        window_trig,
+        350,
+        level.MAP_PARTS_TEAM_HUNTERS,
+        ::onWindowActivate,
+        ::onWindowDeactivate,
+        "Close the Windows",
+        30
+    );
+	
 	thread sphere1();
 }
 
@@ -18,6 +31,24 @@ ownerCredits()
 {
 	iPrintlnBold("Map was made by TyreX");
 	iPrintlnBold("in August 2012");
+}
+
+onWindowActivate(paidMapPart, player)
+{
+    window = getEnt("window", "targetname");
+    window moveZ(-60, 0.5);
+    window waittill("movedone");
+
+    [[ level.markPaidActivationAsDone ]](paidMapPart);
+}
+
+onWindowDeactivate(paidMapPart)
+{
+    window = getEnt("window", "targetname");
+    window moveZ(60, 0.5);
+    window waittill("movedone");
+
+    [[ level.markPaidDeactivationAsDone ]](paidMapPart);
 }
 
 wall_logic(wall, trig)
