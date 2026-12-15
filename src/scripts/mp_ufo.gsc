@@ -34,7 +34,7 @@ objectRotate()
 
     while(1)
     {
-        obj rotateYaw(90, 2);
+        obj rotateYaw(9600, 1200);
         obj waittill("rotatedone");
     }
 }
@@ -51,7 +51,7 @@ objectRotate2()
 
     while(1)
     {
-        obj rotateYaw(90, 4);
+        obj rotateYaw(9600, 1200);
         obj waittill("rotatedone");
     }
 }
@@ -68,7 +68,7 @@ objectRotate3()
 
     while(1)
     {
-        obj rotateYaw(90, 4);
+        obj rotateYaw(4800, 1200);
         obj waittill("rotatedone");
     }
 }
@@ -89,13 +89,6 @@ door()
         trig waittill("trigger");
         plat moveZ(80, 7, 1.2, 1.2);
         plat waittill("movedone");
-
-        wait(600);
-
-        plat moveZ(-80, 7, 1.2, 1.2);
-        plat waittill("movedone");
-
-        wait(5);
     }
 }
 
@@ -115,14 +108,6 @@ door2()
         trig waittill("trigger");
         plat moveZ(90, 7, 1.2, 1.2);
         plat waittill("movedone");
-
-        wait(600);
-
-        plat moveZ(-90, 7, 1.2, 1.2);
-        plat waittill("movedone");
-
-        wait(5);
-    }
 }
 
 kapsula1()
