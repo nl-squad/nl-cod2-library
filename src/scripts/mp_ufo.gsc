@@ -108,6 +108,7 @@ door2()
         trig waittill("trigger");
         plat moveZ(90, 7, 1.2, 1.2);
         plat waittill("movedone");
+	}	
 }
 
 kapsula1()
