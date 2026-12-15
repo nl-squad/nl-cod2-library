@@ -34,7 +34,7 @@ objectRotate()
 
     while(1)
     {
-        obj rotateYaw(9600, 1200);
+        obj rotateYaw(57600, 1200);
         obj waittill("rotatedone");
     }
 }
@@ -51,7 +51,7 @@ objectRotate2()
 
     while(1)
     {
-        obj rotateYaw(9600, 1200);
+        obj rotateYaw(57600, 1200);
         obj waittill("rotatedone");
     }
 }
@@ -68,7 +68,7 @@ objectRotate3()
 
     while(1)
     {
-        obj rotateYaw(4800, 1200);
+        obj rotateYaw(43200, 1200);
         obj waittill("rotatedone");
     }
 }
@@ -108,7 +108,7 @@ door2()
         trig waittill("trigger");
         plat moveZ(90, 7, 1.2, 1.2);
         plat waittill("movedone");
-	}	
+    }
 }
 
 kapsula1()
