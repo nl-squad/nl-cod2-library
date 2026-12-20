@@ -6,6 +6,7 @@ main()
 	[[ level.registerTeleportsForAll ]]("tp");
 	[[ level.registerTeleportsForBotsOnly ]]("tpbot");
 	level RegisterDelayCallback("ownerCredits", ::ownerCredits, 12 * 60);
+	thread secret();
 	thread wall();
 }
 
@@ -13,6 +14,16 @@ ownerCredits()
 {
 	iPrintlnBold("Map was made by Black & zazu");
 	iPrintlnBold("in January 2013");
+}
+
+secret()
+{
+	secret = getEnt("secret", "targetname");
+
+	wait 300;
+	iPrintlnBold("Lugers are ^2Available");
+	secret moveZ(-60, 2);
+	secret waittill("movedone");
 }
 
 wall()
