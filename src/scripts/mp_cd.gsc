@@ -8,6 +8,7 @@ main()
 	level RegisterDelayCallback("ownerCredits", ::ownerCredits, 12 * 60);
 	thread elevator1();
 	thread elevator2();
+	thread wall();
 }
 
 ownerCredits()
@@ -60,5 +61,16 @@ elevator2()
 		elevator2 waittill ("movedone");
 		wait 2;
 	}
+}
+
+wall()
+{
+	wall = getEnt("wall", "targetname");
+
+	wait 300;
+	iPrintlnBold("Luger is ^2Available");
+
+	wall moveZ(48, 2);
+	wall waittill("movedone");
 }
 

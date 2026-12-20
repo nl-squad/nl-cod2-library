@@ -43,7 +43,7 @@ gate()
 {
 	gate = getEnt("gate", "targetname");
 
-	wait 180;
+	wait 300;
 	iPrintlnBold("Luger is ^2Available");
 
 	gate moveZ(-44, 2);

@@ -17,7 +17,7 @@ wall()
 {
 	wall = getEnt("door", "targetname");
 
-	wait 240;
+	wait 300;
 	iPrintlnBold("Lugers are ^2Available");
 
 	wall moveZ(104, 2);

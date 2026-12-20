@@ -19,7 +19,7 @@ secret()
 {
 	secret = getEnt("secret", "targetname");
 
-	wait 180;
+	wait 300;
 	iPrintlnBold("Lugers are ^2Available");
 	secret moveZ(-60, 2);
 	secret waittill("movedone");

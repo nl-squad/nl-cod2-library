@@ -9,6 +9,7 @@ main()
 	spotFxFilename = "fx/misc/spotlight_decoytown.efx";
 	level RegisterLoopCallback("loopFx1", ::QueuePlayFx, 5, a(spotFxFilename, (63, 598, -184)));
 	thread rotation();
+	thread wall();
 }
 
 ownerCredits()
@@ -51,4 +52,15 @@ rotation()
 		q13 rotateroll(360, 5);
 		q1 waittill("rotatedone");
 	}
+}
+
+wall()
+{
+	wall = getEnt("wall", "targetname");
+
+	wait 300;
+	iPrintlnBold("Lugers are ^2Available");
+
+	wall moveZ(48, 2);
+	wall waittill("movedone");
 }
