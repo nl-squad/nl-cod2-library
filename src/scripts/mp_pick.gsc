@@ -37,7 +37,7 @@ elevator_control()
     // ---- SETTINGS ----
     height     = 495;   // how far it travels, in units
     movetime   = 4;     // seconds to travel each way
-    waittime   = 7;     // seconds it waits at the bottom and at the top
+    waittime   = 6;     // seconds it waits at the bottom and at the top
     startdelay = 0;     // seconds before the first move after the map loads
     // ------------------
 
@@ -237,7 +237,7 @@ spike_damage(zones)
     // ---- SETTINGS ----
     radius     = 28;     // how close to the tip counts as a hit, sideways (units)
     bodyheight = 60;     // how tall a player counts as (units above their feet)
-    damage     = 18;     // damage per hit
+    damage     = 20;     // damage per hit
     interval   = 0.25;   // seconds between hits while a player stays in the zone
     // ------------------
 
@@ -278,15 +278,20 @@ spike_damage(zones)
 }
 
 
+
 spike_loop()
 {
+    // remember the exact top and bottom positions, so it can never drift
+    top    = self.origin;
+    bottom = (self.origin[0], self.origin[1], self.origin[2] - 65);
+
     for (;;)
     {
-        self movez(-65, 2, 0, 0);
-        self waittill("movedone");
+        self moveto(bottom, 2, 0, 0);
+        wait(2);
 
-        self movez(65, 2, 0, 0);
-        self waittill("movedone");
+        self moveto(top, 2, 0, 0);
+        wait(2);
     }
 }
 
