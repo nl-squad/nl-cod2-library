@@ -2,7 +2,7 @@
 
 main()
 {
-    ambientPlay("ambient_france");
+    ambientPlay("ambient_bunker_nl");
 
     [[ level.registerTeleportsForAll ]]("tp");
     [[ level.registerTeleportsForBotsOnly ]]("tpbot");
@@ -21,7 +21,7 @@ main()
 
 ownerCredits()
 {
-    iPrintlnBold("Map was made by Daveyyy");
+    iPrintlnBold("Map was made by Daveyy");
     iPrintlnBold("in October 2026");
 }
 
@@ -87,9 +87,9 @@ tiles_init()
 tiles_controller(tiles)
 {
     // ---- SETTINGS (all times in seconds) ----
-    minwait    = 180;   // shortest wait before the next tile goes (180 = 3 minutes)
-    maxwait    = 300;   // longest wait before the next tile goes (300 = 5 minutes)
-    shaketimes = 10;    // how many shakes before it disappears (each is about 0.16 seconds)
+    minwait    = 30;   // shortest wait before the next tile goes (180 = 3 minutes)
+    maxwait    = 150;   // longest wait before the next tile goes (300 = 5 minutes)
+    shaketimes = 8;    // how many shakes before it disappears (each is about 0.16 seconds)
     gonetime   = 8;     // how long the tile stays gone (0 = it never comes back)
     repeat     = true;  // true = once all tiles have gone, start again in a new random order
     // -----------------------------------------
