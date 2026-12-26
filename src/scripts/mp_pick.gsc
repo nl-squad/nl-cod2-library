@@ -237,7 +237,7 @@ spike_damage(zones)
     // ---- SETTINGS ----
     radius     = 28;     // how close to the tip counts as a hit, sideways (units)
     bodyheight = 60;     // how tall a player counts as (units above their feet)
-    damage     = 20;     // damage per hit
+    damage     = 60;     // damage per hit
     interval   = 0.25;   // seconds between hits while a player stays in the zone
     // ------------------
 
