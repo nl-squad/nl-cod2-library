@@ -36,8 +36,8 @@ elevator_control()
 
     // ---- SETTINGS ----
     height     = 495;   // how far it travels, in units
-    movetime   = 4;     // seconds to travel each way
-    waittime   = 6;     // seconds it waits at the bottom and at the top
+    movetime   = 3;     // seconds to travel each way
+    waittime   = 4;     // seconds it waits at the bottom and at the top
     startdelay = 0;     // seconds before the first move after the map loads
     // ------------------
 
@@ -87,10 +87,10 @@ tiles_init()
 tiles_controller(tiles)
 {
     // ---- SETTINGS (all times in seconds) ----
-    minwait    = 30;   // shortest wait before the next tile goes (180 = 3 minutes)
-    maxwait    = 150;   // longest wait before the next tile goes (300 = 5 minutes)
-    shaketimes = 8;    // how many shakes before it disappears (each is about 0.16 seconds)
-    gonetime   = 8;     // how long the tile stays gone (0 = it never comes back)
+    minwait    = 80;   // shortest wait before the next tile goes (180 = 3 minutes)
+    maxwait    = 180;   // longest wait before the next tile goes (300 = 5 minutes)
+    shaketimes = 10;    // how many shakes before it disappears (each is about 0.16 seconds)
+    gonetime   = 6;     // how long the tile stays gone (0 = it never comes back)
     repeat     = true;  // true = once all tiles have gone, start again in a new random order
     // -----------------------------------------
 
@@ -237,8 +237,8 @@ spike_damage(zones)
     // ---- SETTINGS ----
     radius     = 28;     // how close to the tip counts as a hit, sideways (units)
     bodyheight = 60;     // how tall a player counts as (units above their feet)
-    damage     = 60;     // damage per hit
-    interval   = 0.25;   // seconds between hits while a player stays in the zone
+    damage     = 18;     // damage per hit
+    interval   = 0.50;   // seconds between hits while a player stays in the zone
     // ------------------
 
     r2 = radius * radius;
@@ -276,7 +276,6 @@ spike_damage(zones)
         }
     }
 }
-
 
 
 spike_loop()
@@ -323,7 +322,7 @@ spin_digger()
     }
 }
 
-// TELEPORTS - all triggers share targetname "tpbot", each one's target
+// TELEPORTS - all triggers share targetname "tp", each one's target
 // is the targetname of its two destination script_origins
 teleports_init()
 {
@@ -395,50 +394,3 @@ teleport_pick(dests, mover)
     return dests[randomint(dests.size)];
 }
 
-
-// ROOM MESSAGES - each player sees a room's message once when they first enter it
-room_messages_init()
-{
-    names = [];
-    texts = [];
-
-    names[0] = "room_blue";
-    texts[0] = "Don't fall into the lava";
-
-    names[1] = "room_red";
-    texts[1] = "Don't get hit";
-
-    for (i = 0; i < names.size; i++)
-    {
-        triggers = getentarray(names[i], "targetname");
-
-        for (j = 0; j < triggers.size; j++)
-        {
-            triggers[j] thread room_message_trigger(texts[i]);
-        }
-    }
-}
-
-
-room_message_trigger(text)
-{
-    for (;;)
-    {
-        self waittill("trigger", player);
-
-        if (!isdefined(player))
-            continue;
-
-        if (!isdefined(player.room_msg_seen))
-            player.room_msg_seen = [];
-
-        name = self.targetname;
-
-        if (isdefined(player.room_msg_seen[name]))
-            continue;
-
-        player.room_msg_seen[name] = true;
-
-        player iprintlnbold(text);
-    }
-}
