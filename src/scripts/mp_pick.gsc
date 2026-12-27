@@ -15,7 +15,6 @@ main()
     thread spin_arms();
     thread spikes_init();
     thread spin_digger();
-    thread room_messages_init();
 }
 
 
@@ -87,10 +86,10 @@ tiles_init()
 tiles_controller(tiles)
 {
     // ---- SETTINGS (all times in seconds) ----
-    minwait    = 80;   // shortest wait before the next tile goes (180 = 3 minutes)
-    maxwait    = 180;   // longest wait before the next tile goes (300 = 5 minutes)
-    shaketimes = 10;    // how many shakes before it disappears (each is about 0.16 seconds)
-    gonetime   = 6;     // how long the tile stays gone (0 = it never comes back)
+    minwait    = 60;   // shortest wait before the next tile goes
+    maxwait    = 180;   // longest wait before the next tile goes
+    shaketimes = 8;    // how many shakes before it disappears (each is about 0.16 seconds)
+    gonetime   = 8;     // how long the tile stays gone (0 = it never comes back)
     repeat     = true;  // true = once all tiles have gone, start again in a new random order
     // -----------------------------------------
 
@@ -321,76 +320,3 @@ spin_digger()
         wait(turn);
     }
 }
-
-// TELEPORTS - all triggers share targetname "tp", each one's target
-// is the targetname of its two destination script_origins
-teleports_init()
-{
-    triggers = getentarray("tp", "targetname");
-
-    for (i = 0; i < triggers.size; i++)
-    {
-        triggers[i] thread teleport_trigger();
-    }
-}
-
-
-teleport_trigger()
-{
-    dests = getentarray(self.target, "targetname");
-
-    if (!isdefined(dests) || dests.size == 0)
-        return;
-
-    for (;;)
-    {
-        self waittill("trigger", player);
-
-        if (!isdefined(player))
-            continue;
-
-        if (!isAlive(player))
-            continue;
-
-        dest = teleport_pick(dests, player);
-
-        player setOrigin(dest.origin);
-        player setPlayerAngles(dest.angles);
-    }
-}
-
-
-// picks a landing spot with nobody close to it, otherwise a random one
-teleport_pick(dests, mover)
-{
-    players = getentarray("player", "classname");
-    free = [];
-
-    for (i = 0; i < dests.size; i++)
-    {
-        blocked = false;
-
-        for (j = 0; j < players.size; j++)
-        {
-            p = players[j];
-
-            if (p == mover || !isAlive(p))
-                continue;
-
-            if (distance(p.origin, dests[i].origin) < 40)
-            {
-                blocked = true;
-                break;
-            }
-        }
-
-        if (!blocked)
-            free[free.size] = dests[i];
-    }
-
-    if (free.size > 0)
-        return free[randomint(free.size)];
-
-    return dests[randomint(dests.size)];
-}
-
