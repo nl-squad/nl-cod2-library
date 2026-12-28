@@ -236,7 +236,7 @@ spike_damage(zones)
     // ---- SETTINGS ----
     radius     = 28;     // how close to the tip counts as a hit, sideways (units)
     bodyheight = 60;     // how tall a player counts as (units above their feet)
-    damage     = 18;     // damage per hit
+    damage     = 20;     // damage per hit
     interval   = 0.50;   // seconds between hits while a player stays in the zone
     // ------------------
 
@@ -290,33 +290,5 @@ spike_loop()
 
         self moveto(top, 2, 0, 0);
         wait(2);
-    }
-}
-
-// BIG CYLINDER WITH SPIKES - spins in place on its long axis, never stops
-// needs an origin brush inside the digger brushmodel
-spin_digger()
-{
-    digger = getent("digger", "targetname");
-
-    if (!isdefined(digger))
-        return;
-
-    // ---- SETTINGS ----
-    axis = "y";    // "x" if the cylinder's long side runs along the X axis
-                   // "y" if it runs along the Y axis
-    turn = 6;      // seconds for one full turn (smaller = faster)
-    // ------------------
-
-    digger solid();
-
-    while (1)
-    {
-        if (axis == "x")
-            digger rotateroll(-360, turn);
-        else
-            digger rotatepitch(-360, turn);
-
-        wait(turn);
     }
 }
