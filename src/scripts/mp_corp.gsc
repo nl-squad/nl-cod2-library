@@ -40,7 +40,7 @@ wallL()
 {
 	wallL = getEnt("wallL", "targetname");
 
-	wait 180;
+	wait 300;
 	iPrintlnBold("Luger is ^2Available");
 
 	wallL moveZ(-96, 3);
