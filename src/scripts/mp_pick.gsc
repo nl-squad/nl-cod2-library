@@ -163,7 +163,7 @@ spin_floor()
 
     while (1)
     {
-        pivot rotateyaw(360, 10);
+        pivot rotateyaw(43200, 1200);
         wait(10);
     }
 }
@@ -182,7 +182,7 @@ spin_arms()
 
     while (1)
     {
-        arms rotateyaw(-360, 8);
+        arms rotateyaw(-54000, 1200);
         wait(8);
     }
 }
