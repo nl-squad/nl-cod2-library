@@ -68,7 +68,7 @@ objectRotate3()
 
     while(1)
     {
-        obj rotateYaw(43200, 1200);
+        obj rotateYaw(57600, 1200);
         obj waittill("rotatedone");
     }
 }
